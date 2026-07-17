@@ -5,5 +5,20 @@
       "path": "/api/cron-handler",
       "schedule": "0 0 * * *"
     }
-  ]
+  ],
+  "functions": {
+    "app/api/**/*.ts": {
+      "maxDuration": 60,
+      "memory": 1024
+    },
+    "pages/api/heavy-task.ts": {
+      "regions": ["sfo1", "iad1"]
+    }
+  },
+  "git": {
+    "deploymentEnabled": {
+      "main": true,
+      "preview": true
+    }
+  }
 }
